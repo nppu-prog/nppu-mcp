@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "nppu": {
+      "url": "https://nppu.ai/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_API_KEY"
+      }
+    }
+  }
+}

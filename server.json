@@ -1,0 +1,28 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.nppu/mcp",
+  "title": "NPPU – AI Image & Video Tools",
+  "description": "Pay-per-use AI image and video tools: generate, edit, upscale, subtitles, translation, lip sync.",
+  "version": "1.1.2",
+  "websiteUrl": "https://nppu.ai/agents",
+  "icons": [
+    {
+      "src": "https://nppu.ai/logo.svg",
+      "mimeType": "image/svg+xml"
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://nppu.ai/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer nppu_sk_... API key, created after signing in at https://nppu.ai/app/. search_tools and get_tool work without it.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

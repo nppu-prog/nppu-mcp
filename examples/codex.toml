@@ -1,0 +1,5 @@
+[mcp_servers.nppu]
+url = "https://nppu.ai/mcp"
+bearer_token_env_var = "NPPU_API_KEY"
+# then, in your shell:
+# export NPPU_API_KEY="YOUR_API_KEY"
