@@ -3,7 +3,7 @@
   "name": "ai.nppu/mcp",
   "title": "NPPU – AI Image & Video Tools",
   "description": "Pay-per-use AI image and video tools: generate, edit, upscale, subtitles, translation, lip sync.",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "websiteUrl": "https://nppu.ai/agents",
   "repository": {
     "url": "https://github.com/nppu-prog/nppu-mcp",
