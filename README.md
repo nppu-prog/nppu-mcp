@@ -1,18 +1,18 @@
 # NPPU MCP Server
 
-[NPPU](https://nppu.ai) is a remote MCP server that gives your AI agent pay-per-use AI image and video tools: image generation, video generation, white-background product images, e-commerce image sets, watermark removal, 4K upscaling, subtitles, video translation, lip sync, character swap and more.
+[NPPU](https://nppu.ai/?utm_source=github&utm_medium=readme&utm_campaign=nppu-mcp) is a remote MCP server that gives your AI agent pay-per-use AI image and video tools: image generation, video generation, white-background product images, e-commerce image sets, watermark removal, 4K upscaling, subtitles, video translation, lip sync, character swap and more.
 
 - **MCP URL:** `https://nppu.ai/mcp` (Streamable HTTP)
-- **Auth:** `Authorization: Bearer <API key>`. Create a key at [nppu.ai/app](https://nppu.ai/app/). `search_tools` and `get_tool` work without a key.
+- **Auth:** `Authorization: Bearer <API key>`. Create a key at [nppu.ai/app](https://nppu.ai/app/?utm_source=github&utm_medium=readme&utm_campaign=nppu-mcp). `search_tools` and `get_tool` work without a key.
 - **Pricing:** pay per use, from $1.99 per task. No subscription. You confirm every payment yourself.
 - **Registry:** [`ai.nppu/mcp`](https://registry.modelcontextprotocol.io/v0/servers?search=ai.nppu/mcp) in the official MCP Registry
-- **Docs:** [nppu.ai/agents](https://nppu.ai/agents)
+- **Docs:** [nppu.ai/agents](https://nppu.ai/agents?utm_source=github&utm_medium=readme&utm_campaign=nppu-mcp)
 
 This repository holds setup instructions, client configs and the Registry `server.json`. The server is hosted; there is nothing to install or run locally.
 
 ## Quick start
 
-1. Sign in at [nppu.ai/app](https://nppu.ai/app/) and create an API key. The full key is shown only once.
+1. Sign in at [nppu.ai/app](https://nppu.ai/app/?utm_source=github&utm_medium=readme&utm_campaign=nppu-mcp) and create an API key. The full key is shown only once.
 2. Add the server to your client (replace `YOUR_API_KEY`):
 
 ### Claude Code
@@ -119,6 +119,6 @@ Your agent never pays on your behalf. It quotes the price, you pay with the link
 
 ## Support
 
-- Website: [nppu.ai](https://nppu.ai)
+- Website: [nppu.ai](https://nppu.ai/?utm_source=github&utm_medium=readme&utm_campaign=nppu-mcp)
 - Email: support@nppu.ai
 - Issues: open one in this repository
