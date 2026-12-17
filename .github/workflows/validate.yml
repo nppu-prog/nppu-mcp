@@ -1,0 +1,101 @@
+name: Validate plugin and configs
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check generated skills are in sync
+        run: python3 scripts/gen_skills.py --check
+
+      - name: Validate JSON and TOML files
+        run: |
+          python3 - <<'PY'
+          import json
+          import pathlib
+          import sys
+          import tomllib
+
+          root = pathlib.Path(".")
+          required_json = [
+              root / "server.json",
+              root / ".claude-plugin/marketplace.json",
+              root / "plugins/nppu/.claude-plugin/plugin.json",
+              root / "plugins/nppu-cn/.claude-plugin/plugin.json",
+              root / "plugins/nppu/.mcp.json",
+              root / "plugins/nppu-cn/.mcp.json",
+          ]
+          globbed_json = [
+              *sorted(root.glob("plugins/*/.claude-plugin/plugin.json")),
+              *sorted(root.glob("plugins/*/.mcp.json")),
+              *sorted(root.glob("examples/*.json")),
+          ]
+          json_files = list(dict.fromkeys([*required_json, *globbed_json]))
+          toml_files = sorted(root.glob("examples/*.toml"))
+
+          for path in json_files:
+              if not path.is_file():
+                  sys.exit(f"Missing required JSON file: {path}")
+              raw = path.read_text(encoding="utf-8")
+              try:
+                  data = json.loads(raw)
+              except Exception as exc:
+                  sys.exit(f"Invalid JSON in {path}: {exc}")
+              if not isinstance(data, dict):
+                  sys.exit(f"Expected top-level JSON object in {path}")
+              if path.name == ".mcp.json":
+                  if "authorization" in raw.lower():
+                      sys.exit(f".mcp.json must not contain Authorization: {path}")
+                  servers = data.get("mcpServers")
+                  if not isinstance(servers, dict) or not servers:
+                      sys.exit(f"Missing mcpServers in {path}")
+                  for name, cfg in servers.items():
+                      if not isinstance(cfg, dict):
+                          sys.exit(f"Invalid server entry {name} in {path}")
+                      if cfg.get("type") != "http" or not str(cfg.get("url", "")).startswith("https://"):
+                          sys.exit(f"Invalid MCP server config for {name} in {path}")
+                      headers = cfg.get("headers") or {}
+                      if isinstance(headers, dict) and any(str(k).lower() == "authorization" for k in headers):
+                          sys.exit(f"Authorization header forbidden in {path}")
+
+          if not toml_files:
+              sys.exit("No TOML files found under examples/")
+          for path in toml_files:
+              raw = path.read_text(encoding="utf-8")
+              try:
+                  tomllib.loads(raw)
+              except Exception as exc:
+                  sys.exit(f"Invalid TOML in {path}: {exc}")
+
+          print(f"Validated {len(json_files)} JSON files and {len(toml_files)} TOML files.")
+          PY
+
+      - name: Install Claude Code CLI
+        run: npm install -g @anthropic-ai/claude-code@2.1.351
+
+      - name: Validate marketplace and plugins
+        run: |
+          claude plugin validate .
+          claude plugin validate plugins/nppu
+          claude plugin validate plugins/nppu-cn

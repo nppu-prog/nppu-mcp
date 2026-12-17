@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "nppu": {
+      "type": "http",
+      "url": "https://nppu.ai/mcp"
+    }
+  }
+}
