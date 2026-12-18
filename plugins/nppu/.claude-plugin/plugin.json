@@ -8,5 +8,6 @@
   },
   "homepage": "https://nppu.ai/agents",
   "repository": "https://github.com/nppu-prog/nppu-mcp",
-  "license": "MIT"
+  "license": "MIT",
+  "icon": "./.claude-plugin/icon.png"
 }
