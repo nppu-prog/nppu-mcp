@@ -1,0 +1,13 @@
+{
+  "name": "nppu-cn",
+  "version": "1.0.0",
+  "description": "Connect Claude Code to NPPU Mainland China (nppu.cn) over remote MCP with OAuth sign-in — includes workflow skills for product images, text watermark removal, video subtitles and translation, AI generation, and 4K upscaling.",
+  "author": {
+    "name": "NPPU",
+    "email": "support@nppu.ai"
+  },
+  "homepage": "https://nppu.cn/agents",
+  "repository": "https://github.com/nppu-prog/nppu-mcp",
+  "license": "MIT",
+  "icon": "./.claude-plugin/icon.png"
+}

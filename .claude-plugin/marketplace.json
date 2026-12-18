@@ -1,0 +1,20 @@
+{
+  "name": "nppu",
+  "owner": {
+    "name": "NPPU",
+    "email": "support@nppu.ai"
+  },
+  "description": "Official NPPU plugin marketplace for Claude Code — connect NPPU's pay-per-use AI image and video tools over remote MCP with OAuth sign-in.",
+  "plugins": [
+    {
+      "name": "nppu",
+      "source": "./plugins/nppu",
+      "description": "Pay-per-use AI image and video tools on nppu.ai over remote MCP (OAuth sign-in, no API key needed), with workflow skills for product photos, text watermark removal, subtitles, translation, and 4K upscaling."
+    },
+    {
+      "name": "nppu-cn",
+      "source": "./plugins/nppu-cn",
+      "description": "Pay-per-use AI image and video tools on nppu.cn (Mainland China) over remote MCP (OAuth sign-in with NPPU phone account), with workflow skills for product photos, text watermark removal, subtitles, translation, and 4K upscaling."
+    }
+  ]
+}
